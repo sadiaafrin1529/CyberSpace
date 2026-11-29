@@ -32,6 +32,7 @@ export const CACHE_TAGS = {
   projectCategories: "projectCategories",
   products: "products",
   solutions: "solutions",
+  office: "office",
 } as const;
 export type CacheTag = (typeof CACHE_TAGS)[keyof typeof CACHE_TAGS];
 

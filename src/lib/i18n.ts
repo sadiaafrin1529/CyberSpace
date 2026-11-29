@@ -101,7 +101,8 @@ const en: Dict = {
     f3d: "and logistics",
     f4t: "Long-Term Partnerships",
     f4d: "for your success",
-    categoriesTitle: "Our Product Categories",
+    categoriesTitle: "Comprehensive IT Solutions",
+    categoriesSubtitle: "The smart choice for enterprise IT",
     aboutTitle: "Reliable Technology Stronger Businesses",
     aboutText:
       "Cyberspace is a leading IT distributor in Azerbaijan, providing a comprehensive range of products and solutions from world-class manufacturers.",
@@ -445,7 +446,8 @@ const az: Dict = {
     f3d: "və logistika",
     f4t: "Uzunmüddətli tərəfdaşlıq",
     f4d: "sizin uğurunuz üçün",
-    categoriesTitle: "Məhsul kateqoriyalarımız",
+    categoriesTitle: "Kompleks İT Həlləri",
+    categoriesSubtitle: "Korporativ IT üçün ağıllı seçim",
     aboutTitle: "Etibarlı texnologiya, güclü biznes",
     aboutText:
       "Cyberspace Azərbaycanın aparıcı İT distribyutorudur və dünya səviyyəli istehsalçıların məhsul və həllərini təklif edir.",
@@ -788,7 +790,8 @@ const ru: Dict = {
     f3d: "и логистика",
     f4t: "Долгосрочное партнёрство",
     f4d: "для вашего успеха",
-    categoriesTitle: "Категории продуктов",
+    categoriesTitle: "Комплексные IT-решения",
+    categoriesSubtitle: "Лучший выбор для корпоративного IT",
     aboutTitle: "Надёжные технологии, сильный бизнес",
     aboutText:
       "Cyberspace — ведущий ИТ-дистрибьютор в Азербайджане, предлагающий широкий спектр продуктов и решений от мировых производителей.",

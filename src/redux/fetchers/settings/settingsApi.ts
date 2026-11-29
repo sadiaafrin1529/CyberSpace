@@ -1,5 +1,6 @@
 import { baseApi } from "../api/baseApi";
 import { tagTypes } from "@/redux/TagTypes";
+import { isOfficeLocation, type OfficeLocation } from "@/lib/office";
 
 export interface SettingsData {
   showPrices: boolean;
@@ -28,7 +29,22 @@ export const settingsApi = baseApi.injectEndpoints({
       query: (body) => ({ url: "/admin/settings", method: "PATCH", body }),
       invalidatesTags: [tagTypes.settings],
     }),
+    getOfficeLocation: builder.query<OfficeLocation | null, void>({
+      query: () => "/admin/settings/office",
+      providesTags: [tagTypes.settings],
+      transformResponse: (res: { data?: unknown }) =>
+        isOfficeLocation(res.data) ? res.data : null,
+    }),
+    updateOfficeLocation: builder.mutation<{ success: boolean }, OfficeLocation>({
+      query: (body) => ({ url: "/admin/settings/office", method: "PUT", body }),
+      invalidatesTags: [tagTypes.settings],
+    }),
   }),
 });
 
-export const { useGetSettingsQuery, useUpdateSettingsMutation } = settingsApi;
+export const {
+  useGetSettingsQuery,
+  useUpdateSettingsMutation,
+  useGetOfficeLocationQuery,
+  useUpdateOfficeLocationMutation,
+} = settingsApi;
