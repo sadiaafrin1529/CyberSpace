@@ -60,6 +60,8 @@ export interface ShopQueryArgs {
   page: number;
   limit: number;
   lang: "EN" | "AZ" | "RU";
+  /** Only the products an admin selected for the homepage. */
+  featured?: boolean;
 }
 
 export interface ShopResult {
@@ -119,6 +121,7 @@ export const productApi = baseApi.injectEndpoints({
         p.set("page", String(a.page));
         p.set("limit", String(a.limit));
         p.set("lang", a.lang);
+        if (a.featured) p.set("featured", "true");
         return `/products/shop?${p.toString()}`;
       },
       providesTags: [tagTypes.product, tagTypes.category],
@@ -130,6 +133,11 @@ export const productApi = baseApi.injectEndpoints({
         totalPages: res.meta?.totalPages ?? 1,
         facets: res.meta?.facets ?? { categories: {}, brands: {}, price: null },
       }),
+    }),
+    getFeaturedIds: builder.query<string[], void>({
+      query: () => "/products/featured",
+      providesTags: [tagTypes.product],
+      transformResponse: (res: { data?: string[] }) => res.data ?? [],
     }),
     createProduct: builder.mutation<ApiProduct, CreateProductInput>({
       query: (body) => ({ url: "/products", method: "POST", body }),
@@ -152,9 +160,36 @@ export const productApi = baseApi.injectEndpoints({
   }),
 });
 
+// Injected separately so the optimistic update can refer to `productApi`.
+const featuredApi = productApi.injectEndpoints({
+  endpoints: (builder) => ({
+    setFeatured: builder.mutation<unknown, { id: string; featured: boolean }>({
+      query: ({ id, featured }) => ({
+        url: `/products/${encodeURIComponent(id)}/featured`,
+        method: "PUT",
+        body: { featured },
+      }),
+      // Tick the checkbox at once; roll back if the server refuses.
+      async onQueryStarted({ id, featured }, { dispatch, queryFulfilled }) {
+        const patch = dispatch(
+          productApi.util.updateQueryData("getFeaturedIds", undefined, (ids) => {
+            const rest = ids.filter((x) => x !== id);
+            return featured ? [...rest, id] : rest;
+          }),
+        );
+        await queryFulfilled.catch(patch.undo);
+      },
+      invalidatesTags: [tagTypes.product],
+    }),
+  }),
+});
+
+export const { useSetFeaturedMutation } = featuredApi;
+
 export const {
   useGetProductsQuery,
   useGetShopProductsQuery,
+  useGetFeaturedIdsQuery,
   useCreateProductMutation,
   useUpdateProductMutation,
   useDeleteProductMutation,

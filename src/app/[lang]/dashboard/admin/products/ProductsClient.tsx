@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import {
   useGetProductsQuery,
+  useGetFeaturedIdsQuery,
+  useSetFeaturedMutation,
   useCreateProductMutation,
   useUpdateProductMutation,
   useDeleteProductMutation,
@@ -157,6 +159,9 @@ function PfField({
 export default function ProductsClient({ t }: { t: Dict }) {
   const { data: products = [], isLoading } = useGetProductsQuery();
   const { data: categories = [] } = useGetCategoriesQuery();
+  const featured = useGetFeaturedIdsQuery();
+  const [setFeatured] = useSetFeaturedMutation();
+  const [featuredError, setFeaturedError] = useState("");
   const catTree = useMemo(() => buildTree(categories), [categories]);
   const [create, { isLoading: creating }] = useCreateProductMutation();
   const [update, { isLoading: updating }] = useUpdateProductMutation();
@@ -253,6 +258,17 @@ export default function ProductsClient({ t }: { t: Dict }) {
   }
 
   const busy = creating || updating;
+  const featuredIds = new Set(featured.data);
+
+  async function toggleFeatured(id: string, value: boolean) {
+    setFeaturedError("");
+    try {
+      await setFeatured({ id, featured: value }).unwrap();
+    } catch (err) {
+      const message = (err as { data?: { error?: string } }).data?.error;
+      setFeaturedError(message ?? "Could not update the homepage selection.");
+    }
+  }
 
   return (
     <div>
@@ -285,6 +301,16 @@ export default function ProductsClient({ t }: { t: Dict }) {
           {t.dash.add ?? "Add Product"}
         </button>
       </div>
+
+      <p className="dash-featured-note">
+        Tick <strong>Homepage</strong> to show a product in the Featured Products slider.
+        {featured.data && ` Selected: ${featured.data.length}.`}
+      </p>
+      {(featured.isError || featuredError) && (
+        <p className="err" role="alert">
+          {featuredError || "The homepage selection could not be loaded."}
+        </p>
+      )}
 
       {/* ── Table ── */}
       {isLoading ? (
@@ -371,6 +397,7 @@ export default function ProductsClient({ t }: { t: Dict }) {
                 <th>{t.common.category}</th>
                 <th>{t.product.stock}</th>
                 <th>{t.product.price}</th>
+                <th>Homepage</th>
                 <th>{t.dash.actions}</th>
               </tr>
             </thead>
@@ -430,6 +457,16 @@ export default function ProductsClient({ t }: { t: Dict }) {
                   <td>{p.stock ?? "—"}</td>
                   <td style={{ whiteSpace: "nowrap" }}>
                     {p.price != null ? `${p.price} ${p.currency ?? ""}` : "—"}
+                  </td>
+                  <td>
+                    <input
+                      type="checkbox"
+                      className="dash-featured-check"
+                      checked={featuredIds.has(p.id)}
+                      disabled={!featured.data}
+                      onChange={(e) => toggleFeatured(p.id, e.target.checked)}
+                      aria-label={`Show ${p.name} on the homepage`}
+                    />
                   </td>
                   <td>
                     <div className="dash-actions">

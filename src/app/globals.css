@@ -821,83 +821,97 @@ textarea {
   }
 }
 
-/* Features strip */
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0;
-  margin-top: -1px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
+/* ── Home: Featured products slider ─────────────────────────── */
+.fslider {
+  padding-block: 64px 28px;
+  background: linear-gradient(180deg, #e6effd 0%, var(--bg) 100%);
 }
-.feature {
+.fslider .cats-head {
+  margin-bottom: 24px;
+}
+.fslider__nav {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 26px 24px 24px;
-  border-right: 1px solid var(--border);
-  border-top: 3px solid transparent;
+  gap: 10px;
+}
+.fslider__arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid rgba(47, 107, 255, 0.3);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--blue);
+  cursor: pointer;
   transition:
     background var(--dur) var(--ease),
-    border-top-color var(--dur) var(--ease);
-  position: relative;
+    color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    opacity var(--dur) var(--ease);
 }
-.feature:last-child {
-  border-right: 0;
+.fslider__arrow:hover:not(:disabled) {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: var(--shadow-blue);
 }
-.feature--0 {
-  border-top-color: #2f6bff;
+.fslider__arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
-.feature--1 {
-  border-top-color: #7c3aed;
+/* Four cards per view; the padding leaves room for the hover lift and shadow. */
+.fslider__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 60px) / 4);
+  gap: 20px;
+  margin: 0 -8px;
+  padding: 8px 8px 36px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 8px;
+  scrollbar-width: none;
 }
-.feature--2 {
-  border-top-color: #0ea5e9;
+.fslider__track::-webkit-scrollbar {
+  display: none;
 }
-.feature--3 {
-  border-top-color: #059669;
+.fslider__track.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
 }
-.feature:hover {
-  background: var(--blue-soft);
+@media (hover: hover) {
+  .fslider__track {
+    cursor: grab;
+  }
 }
-.feature__icon {
+.fslider__slide {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  margin-bottom: 8px;
-  background: var(--blue-soft);
+  min-width: 0;
+  scroll-snap-align: start;
 }
-.feature--0 .feature__icon {
-  background: rgba(47, 107, 255, 0.1);
-  color: #2f6bff;
+.fslider__slide > .pcard {
+  width: 100%;
 }
-.feature--1 .feature__icon {
-  background: rgba(124, 58, 237, 0.1);
-  color: #7c3aed;
+@media (max-width: 1100px) {
+  .fslider__track {
+    grid-auto-columns: calc((100% - 40px) / 3);
+  }
 }
-.feature--2 .feature__icon {
-  background: rgba(14, 165, 233, 0.1);
-  color: #0ea5e9;
+@media (max-width: 800px) {
+  .fslider__track {
+    grid-auto-columns: calc((100% - 20px) / 2);
+  }
 }
-.feature--3 .feature__icon {
-  background: rgba(5, 150, 105, 0.1);
-  color: #059669;
-}
-.feature strong {
-  color: var(--navy);
-  font-size: 0.97rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-.feature > span {
-  color: var(--muted);
-  font-size: 0.83rem;
+@media (max-width: 560px) {
+  .fslider {
+    padding-block: 40px 12px;
+  }
+  /* One card plus a peek of the next one, as a swipe hint. */
+  .fslider__track {
+    grid-auto-columns: 80%;
+    gap: 14px;
+  }
 }
 
 /* Section head */
@@ -3832,15 +3846,6 @@ a.partner-card {
   }
   .cats-title {
     font-size: 1.5rem;
-  }
-
-  /* Features strip */
-  .feature {
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .features {
-    border-radius: var(--radius);
   }
 
   /* Band / Stats */
@@ -14129,6 +14134,17 @@ button.smodal__chip {
 }
 
 /* Settings → General */
+.dash-featured-note {
+  margin: 0 0 14px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.dash-featured-check {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
 .gen-settings--next {
   margin-top: 20px;
 }
