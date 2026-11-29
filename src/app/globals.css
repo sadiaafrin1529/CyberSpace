@@ -949,6 +949,11 @@ textarea {
   font-size: clamp(1.75rem, 3.5vw, 2.5rem);
   margin: 0;
 }
+.cats-subtitle {
+  margin: 8px 0 0;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
 .cats-viewall {
   display: inline-flex;
   align-items: center;
@@ -2351,7 +2356,6 @@ textarea {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 20px;
-  margin-top: 44px;
 }
 .why-card {
   background: var(--surface);
@@ -7373,101 +7377,144 @@ td .ui-select-trigger {
 }
 
 /* ── Contact: office map ─────────────────────────────────────── */
+.contact-intro {
+  padding-bottom: 24px;
+}
 .office-map {
+  /* Bottom fade ends on the colour the FAQ section starts with. */
+  --map-bottom: #e6effd;
   position: relative;
-}
-.office-map__frame {
-  position: relative;
-  display: block;
+  isolation: isolate;
   width: 100%;
-  height: clamp(260px, 42vw, 460px);
-  border-radius: var(--radius-lg);
+  height: clamp(380px, 36vw, 520px);
   overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--blue-soft);
-  box-shadow: 0 10px 30px rgba(10, 27, 61, 0.08);
-  cursor: pointer;
+  background: #eef2f8;
 }
-.office-map__frame--fallback {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 8px;
-  color: var(--muted);
-  cursor: default;
+/* !important: maplibre-gl.css sets position: relative on its container. */
+.office-map__canvas {
+  position: absolute !important;
+  inset: 0;
 }
-.office-map__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 0;
-  transition:
-    opacity 0.4s var(--ease),
-    transform 0.6s var(--ease);
-}
-.office-map__img.is-loaded {
-  opacity: 1;
-}
-.office-map__frame:hover .office-map__img {
-  transform: scale(1.02);
-}
-.office-map__skeleton {
+.office-map__fade {
   position: absolute;
   inset: 0;
-  border-radius: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--bg) 0, transparent 22%),
+    linear-gradient(0deg, var(--map-bottom) 0, transparent 20%),
+    linear-gradient(90deg, var(--bg) 0, transparent 9%, transparent 91%, var(--bg) 100%);
+}
+.office-map__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+}
+/* Zero-size box on the office coordinates; children are positioned around it. */
+.office-map__marker {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.office-map__pin {
+  position: absolute;
+  /* The icon's tip is at 22/24 of its height; max-width guards against the svg reset. */
+  left: -22px;
+  top: -40.4px;
+  max-width: none;
+  fill: var(--blue);
+  color: #fff;
+  filter: drop-shadow(0 4px 6px rgba(20, 87, 217, 0.4));
+}
+.office-map__pin circle {
+  fill: #fff;
+}
+.office-map__pulse {
+  position: absolute;
+  left: -40px;
+  top: -62px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(47, 107, 255, 0.28);
+  animation: office-pulse 2.4s ease-out infinite;
+}
+.office-map__pulse--late {
+  animation-delay: 1.2s;
+}
+@keyframes office-pulse {
+  from {
+    transform: scale(0.35);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .office-map__pulse {
+    animation: none;
+    opacity: 0.6;
+  }
+  .office-map__pulse--late {
+    display: none;
+  }
 }
 .office-map__card {
   position: absolute;
-  left: 16px;
-  bottom: 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  max-width: calc(100% - 32px);
-  padding: 12px 14px;
-  background: var(--glass, rgba(255, 255, 255, 0.92));
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 8px 24px rgba(10, 27, 61, 0.12);
-}
-.office-map__pin {
+  left: clamp(16px, 3vw, 48px);
+  bottom: 32px;
   display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--blue-soft);
-  color: var(--blue);
+  justify-items: start;
+  gap: 6px;
+  width: max-content;
+  max-width: min(360px, calc(100% - 32px));
+  padding: 18px 22px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(10, 27, 61, 0.14);
 }
-.office-map__text {
-  display: grid;
-  min-width: 0;
-  font-size: 0.85rem;
+.office-map__card strong {
+  color: var(--navy);
+  font-size: 1.05rem;
 }
-.office-map__text span {
+.office-map__card address {
+  font-style: normal;
+  font-size: 0.86rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.office-map__card .btn {
+  margin-top: 6px;
+}
+.office-map__credit {
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  margin: 0;
+  font-size: 0.65rem;
   color: var(--muted);
 }
-.office-map__btn {
-  flex-shrink: 0;
-}
 @media (max-width: 640px) {
-  .office-map__frame {
-    height: 280px;
+  .office-map {
+    height: 460px;
   }
   .office-map__card {
-    position: static;
-    margin-top: 12px;
-    max-width: none;
-    flex-wrap: wrap;
-    box-shadow: none;
+    left: 16px;
+    bottom: 26px;
+    max-width: min(300px, calc(100% - 32px));
+    padding: 14px 16px;
   }
-  .office-map__btn {
-    width: 100%;
-    justify-content: center;
-    min-height: 44px;
+  .office-map__card .btn {
+    min-height: 40px;
   }
 }
 
@@ -14082,6 +14129,16 @@ button.smodal__chip {
 }
 
 /* Settings → General */
+.gen-settings--next {
+  margin-top: 20px;
+}
+.office-form {
+  padding-top: 14px;
+}
+.office-form a {
+  color: var(--blue);
+  font-weight: 600;
+}
 .gen-settings {
   max-width: 760px;
 }

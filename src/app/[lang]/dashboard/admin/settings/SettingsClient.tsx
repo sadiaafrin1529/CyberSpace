@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Boxes, Check, Eye, Tag } from "lucide-react";
 import type { Dict } from "@/lib/i18n";
 import DeveloperApiSection from "./developer/DeveloperApiSection";
+import OfficeLocationCard from "./OfficeLocationCard";
 import {
   useGetSettingsQuery,
   useUpdateSettingsMutation,
@@ -133,7 +134,16 @@ export default function SettingsClient({ t }: { t: Dict }) {
           Developer API
         </button>
       </nav>
-      {tab === "general" ? <GeneralSettings t={t} /> : <DeveloperApiSection />}
+      {tab === "general" ? (
+        <>
+          <GeneralSettings t={t} />
+          <div className="gen-settings gen-settings--next">
+            <OfficeLocationCard />
+          </div>
+        </>
+      ) : (
+        <DeveloperApiSection />
+      )}
     </div>
   );
 }

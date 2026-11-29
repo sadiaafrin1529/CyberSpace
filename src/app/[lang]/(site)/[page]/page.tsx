@@ -7,6 +7,8 @@ import { getDict, isLocale, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { FadeDown, FadeLeft, FadeRight, FadeUp } from "@/components/Motion";
 import { ABOUT } from "@/lib/about-content";
+import { CACHE_TAGS, serverGet } from "@/lib/server-api";
+import { directionsUrl, isOfficeLocation, localizeOffice } from "@/lib/office";
 
 const PAGES = ["about", "contact"] as const;
 type PageKey = (typeof PAGES)[number];
@@ -47,11 +49,8 @@ const CONTACT_INFO = [
       </svg>
     ),
     label: { en: "Visit Us", az: "Bizi ziyarət edin", ru: "Наш офис" },
-    lines: {
-      en: ["14 Hasan Mejidov Street", "Baku, Azerbaijan"],
-      az: ["Həsən Məcidov küç. 14", "Bakı, Azərbaycan"],
-      ru: ["ул. Гасан Меджидов, 14", "Баку, Азербайджан"],
-    },
+    // The address comes from the admin-managed office location.
+    lines: null,
   },
   {
     icon: (
@@ -177,6 +176,16 @@ export default async function InfoPage({
   const key = page as PageKey;
   const L = lang as Locale;
   const A = ABOUT[L];
+  const saved =
+    key === "contact"
+      ? await serverGet<unknown>("/settings/office", null, [CACHE_TAGS.office])
+      : null;
+  const office = isOfficeLocation(saved) ? saved : null;
+  const officeText = office && localizeOffice(office, L);
+  // "Street, City, Country": street on the first card line, the rest on the second.
+  const addressLines =
+    officeText?.address.match(/^([^,]+),\s*(.+)$/)?.slice(1) ??
+    (officeText ? [officeText.address] : []);
 
   return (
     <>
@@ -230,7 +239,7 @@ export default async function InfoPage({
       {/* ═══════════ CONTACT ═══════════ */}
       {key === "contact" && (
         <div className="info-body">
-          <section className="container section">
+          <section className="container section contact-intro">
             <FadeUp className="info-section-head">
               <p className="eyebrow cats-eyebrow">
                 {{ en: "Get in touch", az: "Əlaqə saxlayın", ru: "Свяжитесь с нами" }[L]}
@@ -259,7 +268,7 @@ export default async function InfoPage({
                 <FadeUp key={i} delay={i * 0.08} className="contact-card">
                   <div className="contact-card__icon">{c.icon}</div>
                   <h3 className="contact-card__label">{c.label[L]}</h3>
-                  {c.lines[L].map((line) => (
+                  {(c.lines?.[L] ?? addressLines).map((line) => (
                     <p key={line} className="contact-card__line">
                       {line}
                     </p>
@@ -268,6 +277,30 @@ export default async function InfoPage({
               ))}
             </div>
           </section>
+
+          {office && officeText && (
+            <section aria-label={officeText.title}>
+              <FadeUp>
+                <OfficeMap
+                  title={officeText.title}
+                  address={officeText.address}
+                  latitude={office.latitude}
+                  longitude={office.longitude}
+                  directionsHref={directionsUrl(office)}
+                  directionsLabel={
+                    { en: "Get directions", az: "Yol tarifi al", ru: "Построить маршрут" }[L]
+                  }
+                  unavailableLabel={
+                    {
+                      en: "The map is currently unavailable.",
+                      az: "Xəritə hazırda əlçatan deyil.",
+                      ru: "Карта сейчас недоступна.",
+                    }[L]
+                  }
+                />
+              </FadeUp>
+            </section>
+          )}
 
           <section className="info-alt-section">
             <div className="container">
@@ -285,24 +318,6 @@ export default async function InfoPage({
               </FadeUp>
               <FaqAccordion items={FAQS.map((f) => ({ q: f.q[L], a: f.a[L] }))} />
             </div>
-          </section>
-
-          <section className="container section office-map-section">
-            <FadeUp>
-              <OfficeMap
-                title={{ en: "Our Office", az: "Ofisimiz", ru: "Наш офис" }[L]}
-                directionsLabel={
-                  { en: "Get Directions", az: "Yol tarifi al", ru: "Построить маршрут" }[L]
-                }
-                unavailableLabel={
-                  {
-                    en: "The map is currently unavailable.",
-                    az: "Xəritə hazırda əlçatan deyil.",
-                    ru: "Карта сейчас недоступна.",
-                  }[L]
-                }
-              />
-            </FadeUp>
           </section>
 
           <section className="info-cta-band">

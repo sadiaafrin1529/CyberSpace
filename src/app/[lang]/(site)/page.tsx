@@ -594,6 +594,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 }
               </p>
               <h2 className="cats-title">{h.categoriesTitle}</h2>
+              <p className="cats-subtitle">{h.categoriesSubtitle}</p>
             </FadeRight>
             <FadeLeft>
               <Link href={`/${lang}/shop`} className="cats-viewall">
@@ -675,7 +676,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <p className="eyebrow cats-eyebrow">
                 {{ en: "Why Cyberspace", az: "Niyə Cyberspace", ru: "Почему Cyberspace" }[L]}
               </p>
-              <h2>
+              <h2 className="cats-title">
                 {
                   {
                     en: "The smart choice for enterprise IT",
