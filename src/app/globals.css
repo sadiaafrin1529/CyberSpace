@@ -812,7 +812,6 @@ textarea {
   max-width: 580px;
   height: auto;
   display: block;
-  filter: drop-shadow(0 24px 64px rgba(47, 107, 255, 0.5));
 }
 @media (min-width: 860px) {
   .hero__inner {
@@ -2212,6 +2211,13 @@ textarea {
   max-width: 580px;
   margin-inline: auto;
   animation: float 6s ease-in-out infinite;
+  /* Own compositor layer, so floating does not repaint the whole hero. */
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__art-wrap {
+    animation: none;
+  }
 }
 .hero__art-wrap .hero__art {
   max-width: 100%;
