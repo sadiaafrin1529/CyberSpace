@@ -9,6 +9,7 @@ import { pageMeta } from "@/lib/seo";
 import { CACHE_TAGS, serverGet } from "@/lib/server-api";
 import { FadeDown, FadeLeft, FadeRight, FadeUp, ZoomIn } from "@/components/Motion";
 import PartnersCarousel from "@/components/PartnersCarousel";
+import FeaturedProductsSlider from "@/components/FeaturedProductsSlider";
 import HomeIndustries from "@/components/industries/HomeIndustries";
 import HomeSolutions from "@/components/solutions/HomeSolutions";
 import heroSvg from "@/assets/animated-ai-hero.svg";
@@ -424,12 +425,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   if (!isLocale(lang)) notFound();
   const t = getDict(lang);
   const h = t.home;
-  const features = [
-    [h.f1t, h.f1d],
-    [h.f2t, h.f2d],
-    [h.f3t, h.f3d],
-    [h.f4t, h.f4d],
-  ];
   const stats = [
     ["28+", h.statYears],
     ["100+", h.statBrands],
@@ -480,79 +475,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
 
-      {/* ── Feature Strip ── */}
-      <section className="container features">
-        {features.map(([a, b], i) => (
-          <FadeUp key={a} delay={i * 0.06} className={`feature feature--${i}`}>
-            <span className="feature__icon" aria-hidden="true">
-              {i === 0 && (
-                <svg
-                  viewBox="0 0 24 24"
-                  width="22"
-                  height="22"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect x="2" y="3" width="20" height="5" rx="1" />
-                  <rect x="2" y="10" width="20" height="5" rx="1" />
-                  <rect x="2" y="17" width="20" height="5" rx="1" />
-                </svg>
-              )}
-              {i === 1 && (
-                <svg
-                  viewBox="0 0 24 24"
-                  width="22"
-                  height="22"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M18 20a6 6 0 0 0-12 0" />
-                  <circle cx="12" cy="10" r="4" />
-                  <path d="M22 20c0-3.37-2-6.5-4-8a5.88 5.88 0 0 1 1.8 4" />
-                  <path d="M2 20c0-3.37 2-6.5 4-8a5.88 5.88 0 0 0-1.8 4" />
-                </svg>
-              )}
-              {i === 2 && (
-                <svg
-                  viewBox="0 0 24 24"
-                  width="22"
-                  height="22"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                </svg>
-              )}
-              {i === 3 && (
-                <svg
-                  viewBox="0 0 24 24"
-                  width="22"
-                  height="22"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                </svg>
-              )}
-            </span>
-            <strong>{a}</strong>
-            <span>{b}</span>
-          </FadeUp>
-        ))}
-      </section>
+      {/* ── Featured Products (admin-selected) ── */}
+      <FeaturedProductsSlider lang={L} />
 
       {/* ── Client Logos ── */}
       <FadeUp className="client-strip">
