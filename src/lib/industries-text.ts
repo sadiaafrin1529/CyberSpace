@@ -9,7 +9,9 @@ export type IndustryId =
   | "transport"
   | "education"
   | "telecom"
-  | "construction";
+  | "construction"
+  | "retail"
+  | "manufacturing";
 
 type Item = { name: string; desc: string };
 
@@ -30,6 +32,8 @@ export const INDUSTRY_ORDER: { id: IndustryId; wide?: boolean }[] = [
   { id: "education" },
   { id: "telecom" },
   { id: "construction" },
+  { id: "retail" },
+  { id: "manufacturing" },
 ];
 
 export const INDUSTRY_LABELS: Record<Locale, Labels> = {
@@ -53,6 +57,8 @@ export const INDUSTRY_LABELS: Record<Locale, Labels> = {
         name: "Construction",
         desc: "Electrical, low-current systems and HVAC for buildings",
       },
+      retail: { name: "Retail & E-commerce", desc: "POS, networks and security for stores" },
+      manufacturing: { name: "Manufacturing", desc: "Reliable networks and power for production lines" },
     },
   },
   az: {
@@ -75,6 +81,8 @@ export const INDUSTRY_LABELS: Record<Locale, Labels> = {
         name: "Tikinti",
         desc: "Binalar üçün elektrik, zəif cərəyan sistemləri və HVAC",
       },
+      retail: { name: "Pərakəndə və e-ticarət", desc: "Mağazalar üçün POS, şəbəkə və təhlükəsizlik" },
+      manufacturing: { name: "İstehsalat", desc: "İstehsal xətləri üçün etibarlı şəbəkə və enerji" },
     },
   },
   ru: {
@@ -94,6 +102,8 @@ export const INDUSTRY_LABELS: Record<Locale, Labels> = {
         name: "Строительство",
         desc: "Электрика, слаботочные системы и HVAC для зданий",
       },
+      retail: { name: "Ритейл и e-commerce", desc: "POS, сети и безопасность для магазинов" },
+      manufacturing: { name: "Производство", desc: "Надёжные сети и электропитание для производственных линий" },
     },
   },
 };

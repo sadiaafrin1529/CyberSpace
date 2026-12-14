@@ -11,18 +11,18 @@ import PartnersCarousel from "@/components/PartnersCarousel";
 import HeroBanner from "@/components/HeroBanner/HeroBanner";
 import FeaturedProductsSlider from "@/components/FeaturedProductsSlider";
 import HomeIndustries from "@/components/industries/HomeIndustries";
-import logo_akronex from "@/assets/Logo/akronex_logo_-removebg-preview.png";
-import logo_canon from "@/assets/Logo/Canon_logo-removebg-preview.png";
-import logo_dell from "@/assets/Logo/Dell_logo.png";
-import logo_fanvil from "@/assets/Logo/Fanvil-Logo.png";
-import logo_hp from "@/assets/Logo/HP Logo.png";
-import logo_huawei from "@/assets/Logo/Huawei logo.png";
-import logo_huaweiEkit from "@/assets/Logo/Huawei-Ekit.png";
-import logo_lenovo from "@/assets/Logo/Lenovo_logo-removebg-preview.png";
-import logo_rubezh from "@/assets/Logo/Rubezh.png";
-import logo_sauter from "@/assets/Logo/sauter.png";
-import logo_schneider from "@/assets/Logo/Schneider_Electric-Logo.wine.png";
-import logo_yeastar from "@/assets/Logo/Yeastar.png";
+import logo_akronex from "@/assets/Logo/trimmed/akronex.png";
+import logo_canon from "@/assets/Logo/trimmed/canon.png";
+import logo_dell from "@/assets/Logo/trimmed/dell.png";
+import logo_fanvil from "@/assets/Logo/trimmed/fanvil.png";
+import logo_hp from "@/assets/Logo/trimmed/hp.png";
+import logo_huawei from "@/assets/Logo/trimmed/huawei.png";
+import logo_huaweiEkit from "@/assets/Logo/trimmed/huawei-ekit.png";
+import logo_lenovo from "@/assets/Logo/trimmed/lenovo.png";
+import logo_rubezh from "@/assets/Logo/trimmed/rubezh.png";
+import logo_sauter from "@/assets/Logo/trimmed/sauter.png";
+import logo_schneider from "@/assets/Logo/trimmed/schneider-electric.png";
+import logo_yeastar from "@/assets/Logo/trimmed/yeastar.png";
 
 const CLIENTS = [
   { name: "Akronex", src: logo_akronex },
@@ -208,7 +208,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <div className="client-marquee__track">
             {Array.from({ length: 12 }, () => CLIENTS).flat().map((c, i) => (
               <span key={i} className="client-logo">
-                <Image src={c.src} alt={c.name} height={28} sizes="120px" />
+                <Image src={c.src} alt={c.name} sizes="160px" />
               </span>
             ))}
           </div>
@@ -219,7 +219,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               .flat()
               .map((c, i) => (
                 <span key={i} className="client-logo">
-                  <Image src={c.src} alt={c.name} height={28} sizes="120px" />
+                  <Image src={c.src} alt={c.name} sizes="160px" />
                 </span>
               ))}
           </div>

@@ -40,18 +40,27 @@ const pick = (p: CarouselPartner, field: "desc" | "category" | "supplies", lang:
   return get(U) || get("EN") || get("AZ") || get("RU") || "";
 };
 
+// Uploaded logos often carry blank margins; Cloudinary's e_trim crops them so the logo fills its tile.
+const trimmed = (url: string) =>
+  url.includes("res.cloudinary.com") && !/\.svg(\?|$)/i.test(url)
+    ? url.replace("/image/upload/", "/image/upload/e_trim:10/")
+    : url;
+
 function Logo({ p }: { p: CarouselPartner }) {
-  const [failed, setFailed] = useState(false);
-  if (!p.logoUrl || failed) return <span className="pcar__fallback">{p.name}</span>;
+  // 0 = trimmed, 1 = original (if the transformation is refused), 2 = name fallback
+  const [step, setStep] = useState(0);
+  if (!p.logoUrl || step > 1) return <span className="pcar__fallback">{p.name}</span>;
+  const src = step === 0 ? trimmed(p.logoUrl) : p.logoUrl;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={p.logoUrl}
+      key={src}
+      src={src}
       alt=""
       draggable={false}
       loading="lazy"
       decoding="async"
-      onError={() => setFailed(true)}
+      onError={() => setStep(src === p.logoUrl ? 2 : 1)}
     />
   );
 }
