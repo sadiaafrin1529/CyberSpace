@@ -158,6 +158,48 @@ function Construction() {
   );
 }
 
+function Retail() {
+  return (
+    <svg viewBox="0 0 120 100" aria-hidden="true">
+      <rect className="ib-shop-item ib-shop-item--a f4" x="45" y="26" width="17" height="17" rx="4" />
+      <circle className="ib-shop-item ib-shop-item--b f2" cx="72" cy="34" r="9" />
+      <g className="ib-shop-bag">
+        <path d="M46 46v-8a14 14 0 0 1 28 0v8" className="s2" strokeWidth="5" fill="none" {...stroke} />
+        <path d="M31 44h58l5 45a5 5 0 0 1-5 6H31a5 5 0 0 1-5-6z" className="f3 s1" strokeWidth="4" strokeLinejoin="round" />
+        <path d="M48 62a12 12 0 0 0 24 0" className="s2" strokeWidth="4" fill="none" {...stroke} />
+      </g>
+      <g className="ib-shop-tag">
+        <path d="M94 30l14 12v18a4 4 0 0 1-4 4H84a4 4 0 0 1-4-4V42z" className="f1" />
+        <circle cx="94" cy="40" r="3" fill="#fff" />
+        <text x="94" y="57" textAnchor="middle" className="ib-shop-sign">
+          %
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function Manufacturing() {
+  return (
+    <svg viewBox="0 0 120 100" aria-hidden="true">
+      <circle className="ib-smoke ib-smoke--a f3" cx="31" cy="24" r="6" />
+      <circle className="ib-smoke ib-smoke--b f3" cx="31" cy="24" r="6" />
+      <circle className="ib-smoke ib-smoke--c f3" cx="31" cy="24" r="6" />
+      <rect x="24" y="32" width="14" height="32" rx="3" className="f2" />
+      <path d="M16 92V54l26 14V54l26 14V54l26 14v24z" className="f1 s1" strokeWidth="4" strokeLinejoin="round" />
+      <g fill="#fff">
+        <rect x="26" y="76" width="11" height="9" rx="2" />
+        <rect x="48" y="76" width="11" height="9" rx="2" />
+        <rect x="70" y="76" width="11" height="9" rx="2" />
+      </g>
+      <g className="ib-gear">
+        <circle cx="92" cy="30" r="17" className="s4" strokeWidth="7" strokeDasharray="6.7 6.65" fill="none" />
+        <circle cx="92" cy="30" r="11" className="s4" strokeWidth="8" fill="none" />
+      </g>
+    </svg>
+  );
+}
+
 const ART: Record<IndustryId, () => React.JSX.Element> = {
   banking: Banking,
   oilgas: OilGas,
@@ -167,6 +209,8 @@ const ART: Record<IndustryId, () => React.JSX.Element> = {
   education: Education,
   telecom: Telecom,
   construction: Construction,
+  retail: Retail,
+  manufacturing: Manufacturing,
 };
 
 export function IndustryArt({ id }: { id: IndustryId }) {
@@ -225,6 +269,18 @@ export function IndustryIcon({ id }: { id: IndustryId }) {
           <path d="M5 4v16M3 20h6M3 6l17-2" className="s1" {...p} />
           <rect x="15" y="10" width="5" height="4" rx="1" className="s3" {...p} />
           <path d="M17.5 4v6" className="s1" {...p} />
+        </>
+      )}
+      {id === "retail" && (
+        <>
+          <path d="M5 8h14l1 12H4z" className="s2" {...p} />
+          <path d="M9 10V7a3 3 0 0 1 6 0v3" className="s1" {...p} />
+        </>
+      )}
+      {id === "manufacturing" && (
+        <>
+          <path d="M3 20V9l6 4V9l6 4V9l6 4v7z" className="s2" {...p} />
+          <path d="M7 17h2M13 17h2" className="s4" {...p} />
         </>
       )}
     </svg>
